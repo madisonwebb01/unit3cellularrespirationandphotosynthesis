@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3 Practice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23351C75'/%3E%3Cpath d='M16 6c5 3 8 6 8 10a8 8 0 0 1-16 0c0-4 3-7 8-10z' fill='%2338761D'/%3E%3Cpath d='M16 10v13' stroke='%23DED6E6' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Ovo&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lav:#DED6E6;
+  --lav-deep:#CDC1D9;
+  --card:#FFFFFF;
+  --ink:#302926;
+  --body:#434343;
+  --purple:#351C75;
+  --purple-soft:#5B45A0;
+  --green:#38761D;
+  --coral:#E06666;
+  --ok-fg:#0f7a5a;
+  --ok-bg:#e6f7f0;
+  --no-fg:#a3283c;
+  --no-bg:#fdeaee;
+  --radius:13px;
+  --shadow:0 2px 10px rgba(53,28,117,.10);
+}
+html,:root{background:var(--lav);}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--lav);
+  color:var(--ink);
+  font-family:'Nunito',system-ui,-apple-system,Segoe UI,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px;}
+h1{
+  font-family:'Abril Fatface',Georgia,serif;
+  font-weight:400;
+  color:var(--purple);
+  font-size:30px;
+  line-height:1.15;
+  margin:0 0 2px;
+}
+.sub{font-family:'Ovo',Georgia,serif;color:var(--body);margin:0 0 18px;font-size:15px;}
+
+/* stat rail */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+.stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 13px;}
+.stat .k{font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--body);font-weight:600;line-height:1.3;}
+.stat .v{font-family:'Abril Fatface',Georgia,serif;font-size:25px;color:var(--purple);margin-top:3px;line-height:1.1;}
+
+/* tabs */
+.tabrow{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  flex:0 0 auto;background:var(--card);border:2px solid transparent;color:var(--body);
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;
+  padding:11px 15px;min-height:44px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.tab[aria-selected="true"]{background:var(--purple);color:#fff;}
+.resetbtn{
+  flex:0 0 auto;background:transparent;border:2px solid var(--lav-deep);color:var(--body);
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;
+  padding:10px 13px;min-height:44px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.resetbtn.armed{border-color:var(--coral);color:var(--no-fg);background:var(--no-bg);}
+
+.panel{display:none;}
+.panel.on{display:block;}
+
+/* chips */
+.chiprow{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:9px;flex-wrap:nowrap;}
+.chiprow::-webkit-scrollbar{display:none;}
+.chip{
+  flex:0 0 auto;background:var(--card);border:2px solid transparent;color:var(--body);
+  font-family:'Nunito',sans-serif;font-weight:600;font-size:13.5px;
+  padding:10px 13px;min-height:44px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.chip[aria-pressed="true"]{background:var(--purple);color:#fff;}
+.chip:disabled{opacity:.42;cursor:default;}
+.hint{font-size:13px;color:var(--body);margin:0 0 12px;}
+
+/* toggles */
+.toggles{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px;}
+.tg{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--body);cursor:pointer;min-height:44px;}
+.tg input{width:17px;height:17px;accent-color:var(--purple);cursor:pointer;}
+
+/* question card */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px;}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}
+.metaline{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--purple-soft);font-weight:700;line-height:1.4;}
+.flag{
+  flex:0 0 auto;background:transparent;border:2px solid var(--lav-deep);color:var(--body);
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:12.5px;
+  padding:9px 12px;min-height:44px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.flag[aria-pressed="true"]{background:#FBF3DC;border-color:#D9A441;color:#8A6412;}
+.bar{height:5px;background:var(--lav);border-radius:999px;overflow:hidden;margin-bottom:16px;}
+.bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .25s ease;}
+.stem{font-family:'Ovo',Georgia,serif;font-size:19px;line-height:1.45;color:var(--ink);margin-bottom:16px;}
+.stem b{font-family:'Nunito',sans-serif;font-weight:700;}
+.banner{border-radius:10px;padding:11px 14px;font-weight:700;font-size:14.5px;margin-bottom:13px;}
+.banner.ok{background:var(--ok-bg);color:var(--ok-fg);}
+.banner.no{background:var(--no-bg);color:var(--no-fg);}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{
+  display:block;width:100%;text-align:left;background:#FBFAFC;border:2px solid var(--lav);
+  border-radius:10px;padding:13px 15px;min-height:44px;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-size:15.5px;line-height:1.45;color:var(--ink);
+}
+.opt:hover:not(:disabled){border-color:var(--purple-soft);}
+.opt:disabled{cursor:default;}
+.opt.correct{border-color:var(--ok-fg);background:var(--ok-bg);}
+.opt.wrong{border-color:var(--no-fg);background:var(--no-bg);}
+.why{font-size:14px;line-height:1.5;color:var(--body);margin-top:8px;padding-left:2px;}
+.why.ok{color:var(--ok-fg);}
+.why.no{color:var(--no-fg);}
+.src{font-size:13.5px;color:var(--body);margin-top:14px;padding-top:12px;border-top:1px solid var(--lav);}
+.src b{color:var(--purple);font-weight:700;}
+.nav{display:flex;gap:9px;flex-wrap:wrap;}
+.btn{
+  background:var(--purple);color:#fff;border:2px solid var(--purple);
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:14.5px;
+  padding:12px 20px;min-height:44px;border-radius:999px;cursor:pointer;
+}
+.btn.ghost{background:transparent;color:var(--purple);}
+.btn:disabled{opacity:.4;cursor:default;}
+
+/* tools */
+.toolcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px;}
+.toolcard h2{font-family:'Abril Fatface',Georgia,serif;font-weight:400;font-size:20px;color:var(--purple);margin:0 0 4px;}
+.toolcard p.note{font-size:13.5px;color:var(--body);margin:0 0 14px;}
+.flip{
+  background:#FBFAFC;border:2px solid var(--lav);border-radius:10px;padding:26px 18px;
+  min-height:128px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Ovo',Georgia,serif;font-size:19px;line-height:1.45;color:var(--ink);cursor:pointer;
+}
+.flip.back{background:#F4F1F8;border-color:var(--purple-soft);font-size:16px;font-family:'Nunito',sans-serif;}
+.counter{font-size:13px;color:var(--body);margin-top:10px;}
+
+/* review */
+.rev{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:12px;}
+.rev .q{font-family:'Ovo',Georgia,serif;font-size:17px;line-height:1.45;margin-bottom:11px;}
+.rev .line{font-size:14px;line-height:1.5;margin-bottom:6px;}
+.rev .line .lab{font-weight:700;color:var(--purple);}
+.empty{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;text-align:center;color:var(--body);font-size:14.5px;}
+.empty a{color:var(--purple);font-weight:700;cursor:pointer;text-decoration:underline;}
+
+footer{margin-top:30px;font-size:12.5px;color:var(--body);line-height:1.6;text-align:center;}
+footer a{color:var(--purple);}
+
+@media (max-width:620px){
+  .wrap{padding:14px 16px 40px;}
+  h1{font-size:22px;}
+  .sub{font-size:13.5px;margin-bottom:12px;}
+  .stats{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+  .stat{padding:9px 11px;}
+  .stat .k{font-size:10.5px;}
+  .stat .v{font-size:20px;margin-top:1px;}
+  .tabrow{margin-bottom:11px;}
+  .chiprow{margin-bottom:7px;}
+  .hint{margin-bottom:9px;font-size:12.5px;}
+  /* one swipeable row instead of two stacked rows */
+  .toggles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:14px;margin-bottom:11px;}
+  .toggles::-webkit-scrollbar{display:none;}
+  .tg{flex:0 0 auto;white-space:nowrap;font-size:13px;}
+  .card{padding:16px;}
+  .meta{margin-bottom:10px;}
+  .bar{margin-bottom:12px;}
+  .stem{font-size:17.5px;margin-bottom:14px;}
+  /* room to scroll, so every question lands at the same offset */
+  #p-test{padding-bottom:42vh;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Unit 3 Practice</h1>
+  <p class="sub">The Energy of Life: Photosynthesis, Cellular Respiration and Homeostasis</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Questions seen</div><div class="v" id="s-seen">0 / 0</div></div>
+    <div class="stat"><div class="k">Accuracy</div><div class="v" id="s-acc">0%</div></div>
+    <div class="stat"><div class="k">In your missed pile</div><div class="v" id="s-missed">0</div></div>
+    <div class="stat"><div class="k">Flagged for review</div><div class="v" id="s-flag">0</div></div>
+  </div>
+
+  <div class="tabrow">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p-test">Practice Test</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-tools">Additional Practice Tools</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-rev">My Review</button>
+    </div>
+    <button class="resetbtn" id="reset">Reset progress</button>
+  </div>
+
+  <!-- PRACTICE TEST -->
+  <section class="panel on" id="p-test">
+    <div class="chiprow" id="sections"></div>
+    <p class="hint" id="viewhint"></p>
+    <div class="toggles">
+      <label class="tg"><input type="checkbox" id="t-unseen" checked> Unseen first</label>
+      <label class="tg"><input type="checkbox" id="t-shuffleq"> Shuffle questions</label>
+      <label class="tg"><input type="checkbox" id="t-shufflea"> Shuffle answers</label>
+    </div>
+    <div id="qhost"></div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="panel" id="p-tools">
+    <div class="chiprow" id="toolsections"></div>
+    <p class="hint">Section filters change the Distractor Autopsy only. The vocabulary, root word and sorting decks always cover the whole unit.</p>
+
+    <div class="toolcard">
+      <h2>Vocabulary flashcards</h2>
+      <p class="note">Unit 3 terms. Tap the card to flip it.</p>
+      <div class="flip" id="f-vocab"></div>
+      <div class="counter" id="c-vocab"></div>
+      <div class="nav" style="margin-top:12px"><button class="btn ghost" data-deck="vocab" data-dir="-1">Back</button><button class="btn" data-deck="vocab" data-dir="1">Next</button></div>
+    </div>
+
+    <div class="toolcard">
+      <h2>Root words</h2>
+      <p class="note">Break a long term apart and most of it gives itself away.</p>
+      <div class="flip" id="f-roots"></div>
+      <div class="counter" id="c-roots"></div>
+      <div class="nav" style="margin-top:12px"><button class="btn ghost" data-deck="roots" data-dir="-1">Back</button><button class="btn" data-deck="roots" data-dir="1">Next</button></div>
+    </div>
+
+    <div class="toolcard">
+      <h2>Distractor Autopsy</h2>
+      <p class="note">A wrong answer from the question bank. Say out loud why it fails, then flip to check yourself.</p>
+      <div class="flip" id="f-auto"></div>
+      <div class="counter" id="c-auto"></div>
+      <div class="nav" style="margin-top:12px"><button class="btn ghost" data-deck="auto" data-dir="-1">Back</button><button class="btn" data-deck="auto" data-dir="1">Next</button></div>
+    </div>
+
+    <div class="toolcard">
+      <h2>Sorting drill</h2>
+      <p class="note">Photosynthesis, cellular respiration, or both?</p>
+      <div class="flip" id="f-sort" style="cursor:default"></div>
+      <div class="nav" id="sortopts" style="margin-top:12px"></div>
+      <div class="counter" id="c-sort"></div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="panel" id="p-rev">
+    <div class="chiprow" id="revfilters"></div>
+    <div id="revhost"></div>
+  </section>
+
+  <footer>
+    Created using Claude by Madison Webb, 2026.<br>
+    Anthropic. (2026). <i>Claude</i> [large language model]. https://claude.ai
+  </footer>
+</div>
+
+<script src="cellresp.js"></script>
+<script src="stages.js"></script>
+<script src="fermentation.js"></script>
+<script src="photosynthesis.js"></script>
+<script src="lightcalvin.js"></script>
+<script src="homeostasis.js"></script>
+<script src="planthomeostasis.js"></script>
+<script src="tools.js"></script>
+<script>
+(function(){
+"use strict";
+
+var SECTIONS = [
+  {id:"cellresp",        name:"Cellular Respiration Overview", bank:window.BANK_CELLRESP},
+  {id:"stages",          name:"Glycolysis, Krebs & ETC",       bank:window.BANK_STAGES},
+  {id:"fermentation",    name:"Fermentation",                  bank:window.BANK_FERMENTATION},
+  {id:"photosynthesis",  name:"Photosynthesis & Chloroplast",  bank:window.BANK_PHOTOSYNTHESIS},
+  {id:"lightcalvin",     name:"Light Reactions & Calvin Cycle",bank:window.BANK_LIGHTCALVIN},
+  {id:"homeostasis",     name:"Homeostasis & Feedback",        bank:window.BANK_HOMEOSTASIS},
+  {id:"planthomeostasis",name:"Homeostasis in Plants",         bank:window.BANK_PLANTHOMEOSTASIS}
+];
+
+var ALL = [];
+SECTIONS.forEach(function(s){
+  (s.bank||[]).forEach(function(q){
+    ALL.push({uid:s.id+"-"+q.n, sec:s.id, secName:s.name, topic:q.topic, stem:q.stem, opts:q.opts, note:q.note});
+  });
+});
+
+var KEY = "unit3practice.v1";
+var store = {answers:{}, flags:{}};
+try{
+  var raw = localStorage.getItem(KEY);
+  if(raw){
+    var p = JSON.parse(raw);
+    if(p && typeof p === "object"){
+      store.answers = p.answers || {};
+      store.flags = p.flags || {};
+    }
+  }
+}catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+var view = "mixed";      // section id, "mixed", "missed", "flagged"
+var order = [];
+var idx = 0;
+var answered = null;     // option index chosen for the current question
+var optOrder = null;     // shuffled option order for the current question
+
+function byUid(uid){ for(var i=0;i<ALL.length;i++){ if(ALL[i].uid===uid) return ALL[i]; } return null; }
+function missedList(){ return Object.keys(store.answers).filter(function(k){ return store.answers[k] && store.answers[k].correct === false; }); }
+function flaggedList(){ return Object.keys(store.flags).filter(function(k){ return store.flags[k]; }); }
+function answeredList(){ return Object.keys(store.answers); }
+function correctList(){ return Object.keys(store.answers).filter(function(k){ return store.answers[k] && store.answers[k].correct === true; }); }
+
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+function buildOrder(){
+  var pool;
+  if(view === "mixed"){ pool = ALL.slice(); }
+  else if(view === "missed"){ pool = missedList().map(byUid).filter(Boolean); }
+  else if(view === "flagged"){ pool = flaggedList().map(byUid).filter(Boolean); }
+  else { pool = ALL.filter(function(q){ return q.sec === view; }); }
+
+  if(document.getElementById("t-shuffleq").checked) shuffle(pool);
+  if(document.getElementById("t-unseen").checked){
+    var unseen = pool.filter(function(q){ return !store.answers[q.uid]; });
+    var seen   = pool.filter(function(q){ return !!store.answers[q.uid]; });
+    pool = unseen.concat(seen);
+  }
+  order = pool;
+  idx = 0;
+  answered = null;
+  optOrder = null;
+}
+
+/* ---------- rendering ---------- */
+
+function renderStats(){
+  document.getElementById("s-seen").textContent = answeredList().length + " / " + ALL.length;
+  var c = correctList().length, a = answeredList().length;
+  document.getElementById("s-acc").textContent = a ? Math.round(c/a*100) + "%" : "0%";
+  document.getElementById("s-missed").textContent = missedList().length;
+  document.getElementById("s-flag").textContent = flaggedList().length;
+}
+
+function renderSectionChips(){
+  var host = document.getElementById("sections");
+  host.innerHTML = "";
+  function chip(label, val, disabled){
+    var b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = label;
+    b.setAttribute("aria-pressed", view === val ? "true" : "false");
+    if(disabled) b.disabled = true;
+    b.addEventListener("click", function(){ view = val; buildOrder(); renderAll(); });
+    host.appendChild(b);
+  }
+  SECTIONS.forEach(function(s){ chip(s.name, s.id, false); });
+  chip("Mixed", "mixed", false);
+  chip("Missed only (" + missedList().length + ")", "missed", missedList().length === 0);
+  chip("Flagged (" + flaggedList().length + ")", "flagged", flaggedList().length === 0);
+
+  var names = {mixed:"every section, mixed together", missed:"only the questions you have missed", flagged:"only the questions you flagged"};
+  var sec = SECTIONS.filter(function(s){ return s.id === view; })[0];
+  document.getElementById("viewhint").textContent =
+    "Showing " + (names[view] || sec ? (names[view] || sec.name) : "") + ". " + order.length + " question" + (order.length === 1 ? "" : "s") + " in this view.";
+}
+
+function renderQuestion(){
+  var host = document.getElementById("qhost");
+  host.innerHTML = "";
+
+  if(!order.length){
+    var e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = view === "missed"
+      ? "Nothing here yet. Questions you answer incorrectly land in this pile so you can come back to them."
+      : (view === "flagged"
+        ? "Nothing flagged yet. Use the Flag button on any question to save it here."
+        : "No questions in this view.");
+    host.appendChild(e);
+    return;
+  }
+
+  var q = order[idx];
+  var rec = store.answers[q.uid];
+  var showing = answered !== null;
+
+  if(!optOrder){
+    optOrder = q.opts.map(function(_,i){ return i; });
+    if(document.getElementById("t-shufflea").checked) shuffle(optOrder);
+  }
+
+  var card = document.createElement("div");
+  card.className = "card";
+
+  var meta = document.createElement("div");
+  meta.className = "meta";
+  var ml = document.createElement("div");
+  ml.className = "metaline";
+  ml.textContent = q.secName + " · " + q.topic + " · " + (idx+1) + " OF " + order.length + " IN THIS VIEW";
+  var fb = document.createElement("button");
+  fb.className = "flag";
+  fb.setAttribute("aria-pressed", store.flags[q.uid] ? "true" : "false");
+  fb.textContent = store.flags[q.uid] ? "Flagged" : "Flag";
+  fb.addEventListener("click", function(){
+    store.flags[q.uid] = !store.flags[q.uid];
+    if(!store.flags[q.uid]) delete store.flags[q.uid];
+    save(); renderStats(); renderSectionChips(); renderQuestion();
+  });
+  meta.appendChild(ml); meta.appendChild(fb);
+  card.appendChild(meta);
+
+  var bar = document.createElement("div");
+  bar.className = "bar";
+  var fill = document.createElement("i");
+  fill.style.width = ((idx+1)/order.length*100) + "%";
+  bar.appendChild(fill);
+  card.appendChild(bar);
+
+  var stem = document.createElement("div");
+  stem.className = "stem";
+  stem.innerHTML = q.stem;
+  card.appendChild(stem);
+
+  if(showing){
+    var correctIdx = -1;
+    for(var i=0;i<q.opts.length;i++){ if(q.opts[i][1] === 1) correctIdx = i; }
+    var got = answered === correctIdx;
+    var ban = document.createElement("div");
+    ban.className = "banner " + (got ? "ok" : "no");
+    ban.textContent = got ? "That’s right." : "Not quite.";
+    card.appendChild(ban);
+  }
+
+  var opts = document.createElement("div");
+  opts.className = "opts";
+  optOrder.forEach(function(oi){
+    var o = q.opts[oi];
+    var holder = document.createElement("div");
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = o[0];
+    if(showing){
+      b.disabled = true;
+      if(o[1] === 1) b.className = "opt correct";
+      else if(oi === answered) b.className = "opt wrong";
+    }else{
+      b.addEventListener("click", function(){
+        var before = b.getBoundingClientRect().top;
+        answered = oi;
+        var isRight = o[1] === 1;
+        store.answers[q.uid] = {chose:oi, correct:isRight};
+        save();
+        renderStats(); renderSectionChips(); renderQuestion();
+        var again = document.querySelectorAll("#qhost .opt");
+        var target = null, k = 0;
+        for(var z=0; z<optOrder.length; z++){ if(optOrder[z] === oi){ k = z; break; } }
+        target = again[k];
+        if(target){
+          var after = target.getBoundingClientRect().top;
+          window.scrollBy(0, after - before);
+        }
+      });
+    }
+    holder.appendChild(b);
+    if(showing){
+      var correctChosen = q.opts[answered] && q.opts[answered][1] === 1;
+      var show = correctChosen ? (o[1] === 1) : true;
+      if(show){
+        var w = document.createElement("div");
+        w.className = "why " + (o[1] === 1 ? "ok" : "no");
+        w.innerHTML = o[2];
+        holder.appendChild(w);
+      }
+    }
+    opts.appendChild(holder);
+  });
+  card.appendChild(opts);
+
+  if(showing){
+    if(q.note){
+      var nt = document.createElement("div");
+      nt.className = "src";
+      nt.innerHTML = q.note;
+      card.appendChild(nt);
+    }
+    var src = document.createElement("div");
+    src.className = "src";
+    src.innerHTML = "<b>Where to review this:</b> " + (window.REVIEW_SOURCES[q.topic] || "Your Unit 3 notes.");
+    card.appendChild(src);
+  }
+
+  host.appendChild(card);
+
+  var nav = document.createElement("div");
+  nav.className = "nav";
+  var back = document.createElement("button");
+  back.className = "btn ghost"; back.textContent = "Back"; back.disabled = idx === 0;
+  back.addEventListener("click", function(){ if(idx>0){ idx--; answered=null; optOrder=null; renderQuestion(); land(); } });
+  var next = document.createElement("button");
+  next.className = "btn"; next.textContent = idx === order.length-1 ? "Start over" : "Next";
+  next.addEventListener("click", function(){
+    if(idx === order.length-1){ idx = 0; } else { idx++; }
+    answered = null; optOrder = null; renderQuestion(); land();
+  });
+  nav.appendChild(back); nav.appendChild(next);
+  host.appendChild(nav);
+}
+
+function land(){
+  var card = document.querySelector("#qhost .card");
+  if(!card) return;
+  var top = card.getBoundingClientRect().top + window.pageYOffset - 16;
+  window.scrollTo(0, top);
+}
+
+/* ---------- tools ---------- */
+
+var toolSection = "all";
+var decks = {vocab:{i:0,flip:false}, roots:{i:0,flip:false}, auto:{i:0,flip:false}};
+var autoDeck = [];
+var sortDeck = [];
+var sortI = 0, sortAnswer = null;
+
+function buildAutoDeck(){
+  var pool = ALL.filter(function(q){ return toolSection === "all" || q.sec === toolSection; });
+  autoDeck = [];
+  pool.forEach(function(q){
+    q.opts.forEach(function(o){
+      if(o[1] !== 1) autoDeck.push({stem:q.stem, bad:o[0], why:o[2]});
+    });
+  });
+  shuffle(autoDeck);
+  decks.auto.i = 0; decks.auto.flip = false;
+}
+
+function renderDeck(name){
+  var el = document.getElementById("f-" + name);
+  var c  = document.getElementById("c-" + name);
+  var d  = decks[name];
+  var list = name === "vocab" ? window.DECK_VOCAB : (name === "roots" ? window.DECK_ROOTS : autoDeck);
+  if(!list.length){ el.className = "flip"; el.textContent = "Nothing in this deck."; c.textContent = ""; return; }
+  if(d.i >= list.length) d.i = 0;
+  var item = list[d.i];
+  if(name === "auto"){
+    el.className = "flip" + (d.flip ? " back" : "");
+    el.innerHTML = d.flip ? item.why : ("<div><div style='font-size:14px;color:#434343;margin-bottom:9px'>" + item.stem + "</div><b>" + item.bad + "</b></div>");
+  }else{
+    el.className = "flip" + (d.flip ? " back" : "");
+    el.innerHTML = d.flip ? item[1] : item[0];
+  }
+  c.textContent = (d.i+1) + " of " + list.length + (d.flip ? "" : " · tap to flip");
+}
+
+function renderSort(){
+  var el = document.getElementById("f-sort");
+  var host = document.getElementById("sortopts");
+  var c = document.getElementById("c-sort");
+  if(!sortDeck.length){ el.textContent = "Nothing in this deck."; return; }
+  if(sortI >= sortDeck.length) sortI = 0;
+  var item = sortDeck[sortI];
+  host.innerHTML = "";
+  if(sortAnswer === null){
+    el.className = "flip"; el.style.cursor = "default";
+    el.innerHTML = item[0];
+    window.SORT_CHOICES.forEach(function(ch){
+      var b = document.createElement("button");
+      b.className = "btn ghost"; b.textContent = ch;
+      b.addEventListener("click", function(){ sortAnswer = ch; renderSort(); });
+      host.appendChild(b);
+    });
+  }else{
+    var right = sortAnswer === item[1];
+    el.className = "flip back";
+    el.innerHTML = "<div><div style='font-size:14px;margin-bottom:9px'>" + item[0] + "</div><b style='color:" + (right ? "#0f7a5a" : "#a3283c") + "'>" + (right ? "That’s right." : "Not quite.") + "</b><div style='margin-top:7px'>Answer: " + item[1] + "</div></div>";
+    var nb = document.createElement("button");
+    nb.className = "btn"; nb.textContent = "Next";
+    nb.addEventListener("click", function(){ sortI = (sortI+1) % sortDeck.length; sortAnswer = null; renderSort(); });
+    host.appendChild(nb);
+  }
+  c.textContent = (sortI+1) + " of " + sortDeck.length;
+}
+
+function renderToolChips(){
+  var host = document.getElementById("toolsections");
+  host.innerHTML = "";
+  function chip(label, val){
+    var b = document.createElement("button");
+    b.className = "chip"; b.textContent = label;
+    b.setAttribute("aria-pressed", toolSection === val ? "true" : "false");
+    b.addEventListener("click", function(){ toolSection = val; buildAutoDeck(); renderToolChips(); renderDeck("auto"); });
+    host.appendChild(b);
+  }
+  chip("All sections", "all");
+  SECTIONS.forEach(function(s){ chip(s.name, s.id); });
+}
+
+/* ---------- review ---------- */
+
+var revFilter = "missed";
+
+function renderRevChips(){
+  var host = document.getElementById("revfilters");
+  host.innerHTML = "";
+  var defs = [
+    ["Missed (" + missedList().length + ")", "missed"],
+    ["Flagged (" + flaggedList().length + ")", "flagged"],
+    ["All answered (" + answeredList().length + ")", "all"],
+    ["Correct (" + correctList().length + ")", "correct"]
+  ];
+  defs.forEach(function(d){
+    var b = document.createElement("button");
+    b.className = "chip"; b.textContent = d[0];
+    b.setAttribute("aria-pressed", revFilter === d[1] ? "true" : "false");
+    b.addEventListener("click", function(){ revFilter = d[1]; renderRevChips(); renderReview(); });
+    host.appendChild(b);
+  });
+}
+
+function renderReview(){
+  var host = document.getElementById("revhost");
+  host.innerHTML = "";
+  var uids = revFilter === "missed" ? missedList()
+           : revFilter === "flagged" ? flaggedList()
+           : revFilter === "correct" ? correctList()
+           : answeredList();
+
+  if(!uids.length){
+    var msgs = {
+      missed:"Questions you answer incorrectly will appear here, with both explanations and where to review.",
+      flagged:"Questions you flag with the Flag button will appear here.",
+      correct:"Questions you answer correctly will appear here.",
+      all:"Every question you answer will appear here."
+    };
+    var e = document.createElement("div");
+    e.className = "empty";
+    e.innerHTML = msgs[revFilter] + " <a id='gotest'>Go to the practice test.</a>";
+    host.appendChild(e);
+    document.getElementById("gotest").addEventListener("click", function(){ selectTab("p-test"); });
+    return;
+  }
+
+  uids.forEach(function(uid){
+    var q = byUid(uid); if(!q) return;
+    var rec = store.answers[uid];
+    var correctIdx = -1;
+    for(var i=0;i<q.opts.length;i++){ if(q.opts[i][1] === 1) correctIdx = i; }
+
+    var d = document.createElement("div");
+    d.className = "rev";
+    var qq = document.createElement("div");
+    qq.className = "q"; qq.innerHTML = q.stem;
+    d.appendChild(qq);
+
+    if(rec){
+      var ch = document.createElement("div");
+      ch.className = "line";
+      ch.innerHTML = "<span class='lab'>You chose:</span> " + q.opts[rec.chose][0];
+      d.appendChild(ch);
+      var cw = document.createElement("div");
+      cw.className = "line";
+      cw.innerHTML = "<span class='lab'>Why that one " + (rec.correct ? "works" : "fails") + ":</span> " + q.opts[rec.chose][2];
+      d.appendChild(cw);
+    }
+    var co = document.createElement("div");
+    co.className = "line";
+    co.innerHTML = "<span class='lab'>Correct answer:</span> " + q.opts[correctIdx][0];
+    d.appendChild(co);
+    var ce = document.createElement("div");
+    ce.className = "line";
+    ce.innerHTML = "<span class='lab'>Why:</span> " + q.opts[correctIdx][2];
+    d.appendChild(ce);
+    var s = document.createElement("div");
+    s.className = "src";
+    s.innerHTML = "<b>Where to review this:</b> " + (window.REVIEW_SOURCES[q.topic] || "Your Unit 3 notes.");
+    d.appendChild(s);
+    host.appendChild(d);
+  });
+}
+
+/* ---------- tabs, reset, wiring ---------- */
+
+function selectTab(panelId){
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-panel") === panelId ? "true" : "false");
+  }
+  var panels = document.querySelectorAll(".panel");
+  for(var j=0;j<panels.length;j++){
+    panels[j].className = "panel" + (panels[j].id === panelId ? " on" : "");
+  }
+  if(panelId === "p-rev"){ renderRevChips(); renderReview(); }
+}
+
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ selectTab(t.getAttribute("data-panel")); });
+});
+
+var resetBtn = document.getElementById("reset");
+var armed = false, armTimer = null;
+resetBtn.addEventListener("click", function(){
+  if(!armed){
+    armed = true;
+    resetBtn.className = "resetbtn armed";
+    resetBtn.textContent = "Tap again to erase";
+    armTimer = setTimeout(function(){
+      armed = false; resetBtn.className = "resetbtn"; resetBtn.textContent = "Reset progress";
+    }, 4000);
+    return;
+  }
+  clearTimeout(armTimer);
+  armed = false;
+  resetBtn.className = "resetbtn";
+  resetBtn.textContent = "Reset progress";
+  store = {answers:{}, flags:{}};
+  save();
+  buildOrder(); renderAll();
+});
+
+["t-unseen","t-shuffleq","t-shufflea"].forEach(function(id){
+  document.getElementById(id).addEventListener("change", function(){ buildOrder(); renderAll(); });
+});
+
+document.querySelectorAll("[data-deck]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var name = b.getAttribute("data-deck");
+    var dir = parseInt(b.getAttribute("data-dir"), 10);
+    var list = name === "vocab" ? window.DECK_VOCAB : (name === "roots" ? window.DECK_ROOTS : autoDeck);
+    if(!list.length) return;
+    decks[name].i = (decks[name].i + dir + list.length) % list.length;
+    decks[name].flip = false;
+    renderDeck(name);
+  });
+});
+["vocab","roots","auto"].forEach(function(name){
+  document.getElementById("f-" + name).addEventListener("click", function(){
+    decks[name].flip = !decks[name].flip;
+    renderDeck(name);
+  });
+});
+
+function renderAll(){
+  renderStats();
+  renderSectionChips();
+  renderQuestion();
+}
+
+// boot
+sortDeck = (window.DECK_SORT || []).slice();
+shuffle(sortDeck);
+decks.vocab.list = shuffle(window.DECK_VOCAB.slice());
+window.DECK_VOCAB = decks.vocab.list;
+window.DECK_ROOTS = shuffle(window.DECK_ROOTS.slice());
+buildAutoDeck();
+renderToolChips();
+renderDeck("vocab"); renderDeck("roots"); renderDeck("auto");
+renderSort();
+buildOrder();
+renderAll();
+
+})();
+</script>
+</body>
+</html>
